@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JACK AI STUDIO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#090910;color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:22px 6%;display:flex;
+  justify-content:space-between;align-items:center;
+  border-bottom:1px solid #292333;
+}
+.logo{font-size:23px;font-weight:900;color:#b98aff}
+.logo span{color:white}
+nav{display:flex;gap:20px}
+nav a{color:#aaa;text-decoration:none;font-size:14px}
+nav a:hover{color:#c69bff}
+.hero{text-align:center;padding:65px 18px 35px}
+.tag{
+  color:#c49aff;border:1px solid #68439b;
+  padding:8px 15px;border-radius:30px;
+  font-size:12px;display:inline-block;
+}
+h1{font-size:clamp(32px,7vw,58px);margin:24px 0 12px}
+h1 span{color:#b98aff}
+.hero p{color:#999;line-height:1.7}
+.container{max-width:1100px;margin:auto;padding:20px}
+.upload{
+  margin:25px auto;padding:35px 15px;
+  border:2px dashed #7045a4;border-radius:18px;
+  background:#15111e;text-align:center;
+}
+.upload h2{margin:12px 0}
+.upload p{color:#999;font-size:13px;margin-bottom:20px}
+input{max-width:100%}
+button{
+  background:#9858e8;color:white;
+  border:0;padding:12px 22px;
+  border-radius:9px;font-weight:bold;
+  cursor:pointer;
+}
+button:hover{background:#b17bfa}
+.tools{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin:30px 0;
+}
+.tool{
+  background:#15141e;border:1px solid #30263e;
+  padding:23px;border-radius:15px;
+  transition:.2s;
+}
+.tool:hover{border-color:#a66bea;transform:translateY(-3px)}
+.tool .icon{font-size:30px}
+.tool h3{margin:13px 0 7px}
+.tool p{font-size:13px;color:#999;line-height:1.5}
+.preview{margin:25px auto;text-align:center}
+.preview img{max-width:100%;max-height:350px;border-radius:12px}
+footer{
+  text-align:center;padding:30px;
+  border-top:1px solid #292333;color:#777;
+  font-size:12px;margin-top:45px;
+}
+@media(max-width:650px){
+  nav{gap:10px}
+  nav a{font-size:11px}
+  .tools{grid-template-columns:repeat(2,1fr)}
+  .tool{padding:16px}
+}
+@media(max-width:380px){
+  .tools{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">JACK <span>AI STUDIO</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#tools">Tools</a>
+    <a href="#upload">Upload</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <span class="tag">✦ YOUR PERSONAL AI EDITOR</span>
+  <h1>CREATE. EDIT. <span>INSPIRE.</span></h1>
+  <p>
+    Welcome to JACK AI STUDIO.<br>
+    Your creative world, powered by AI.
+  </p>
+</section>
+
+<main class="container">
+
+<section class="upload" id="upload">
+  <div style="font-size:45px">☁️</div>
+  <h2>Upload Your Media</h2>
+  <p>Select an image to preview it in your studio.</p>
+  <input type="file" id="file" accept="image/*">
+  <div class="preview" id="preview"></div>
+</section>
+
+<section id="tools">
+  <h2 style="margin-bottom:18px">✦ AI Creative Tools</h2>
+  <div class="tools">
+
+    <div class="tool">
+      <div class="icon">📸</div>
+      <h3>AI Photo Editor</h3>
+      <p>Professional photo editing tools.</p>
+    </div>
+
+    <div class="tool">
+      <div class="icon">🎬</div>
+      <h3>AI Video Editor</h3>
+      <p>Create cinematic video projects.</p>
+    </div>
+
+    <div class="tool">
+      <div class="icon">🖼️</div>
+      <h3>Thumbnail Maker</h3>
+      <p>Create YouTube gaming thumbnails.</p>
+    </div>
+
+    <div class="tool">
+      <div class="icon">✨</div>
+      <h3>AI Enhancer</h3>
+      <p>Improve image quality and details.</p>
+    </div>
+
+    <div class="tool">
+      <div class="icon">✂️</div>
+      <h3>Background Remover</h3>
+      <p>Prepare clean image backgrounds.</p>
+    </div>
+
+    <div class="tool">
+      <div class="icon">🎨</div>
+      <h3>AI Art Studio</h3>
+      <p>Explore creative image generation.</p>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer>
+  JACK AI STUDIO © 2026<br>
+  Your Creativity. Our Technology.
+</footer>
+
+<script>
+const fileInput=document.getElementById('file');
+const preview=document.getElementById('preview');
+
+fileInput.addEventListener('change',function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  if(!file.type.startsWith('image/')){
+    alert('Please select an image.');
+    return;
+  }
+
+  const reader=new FileReader();
+  reader.onload=function(e){
+    preview.innerHTML='';
+    const img=document.createElement('img');
+    img.src=e.target.result;
+    img.alt='Uploaded image preview';
+    preview.appendChild(img);
+  };
+  reader.readAsDataURL(file);
+});
+</script>
+
+</body>
+</html>
